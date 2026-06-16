@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet"
+href="css/style.css">
+</head>
+<body>
+
+<nav>
+<h2>🎨 PaintStore</h2>
+</nav>
+
+<section class="featured">
+
+<h1>Checkout</h1>
+
+<form id="checkoutForm">
+
+<input
+type="text"
+placeholder="Full Name"
+required>
+
+<br><br>
+
+<input
+type="text"
+placeholder="Phone Number"
+required>
+
+<br><br>
+
+<textarea
+placeholder="Address"
+rows="5"
+required>
+</textarea>
+
+<br><br>
+
+<select required>
+
+<option>
+Cash On Delivery
+</option>
+
+<option>
+UPI Payment
+</option>
+
+<option>
+Credit Card
+</option>
+
+</select>
+
+<br><br>
+
+<button class="btn">
+Place Order
+</button>
+
+</form>
+
+</section>
+
+<script>
+
+document
+.getElementById(
+"checkoutForm"
+)
+.addEventListener(
+"submit",
+function(e){
+
+e.preventDefault();
+
+const orders =
+JSON.parse(
+localStorage.getItem(
+"orders"
+)
+) || [];
+
+const cart =
+JSON.parse(
+localStorage.getItem(
+"cart"
+)
+) || [];
+
+orders.push(cart);
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+localStorage.removeItem(
+"cart"
+);
+
+window.location =
+"order-success.html";
+
+});
+
+</script>
+
+</body>
+</html>
